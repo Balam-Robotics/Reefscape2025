@@ -8,12 +8,12 @@
 
 
 
-  .______        ___       __          ___      .___  ___. 
-  |   _  \      /   \     |  |        /   \     |   \/   | 
-  |  |_)  |    /  ^  \    |  |       /  ^  \    |  \  /  | 
-  |   _  <    /  /_\  \   |  |      /  /_\  \   |  |\/|  | 
-  |  |_)  |  /  _____  \  |  `----./  _____  \  |  |  |  | 
-  |______/  /__/     \__\ |_______/__/     \__\ |__|  |__| 
+  .______        ___       __          ___      .___  ___.      ______    _______    _______    _________
+  |   _  \      /   \     |  |        /   \     |   \/   |     |___   \  |   ____|  |____   \  |_____    |
+  |  |_)  |    /  ^  \    |  |       /  ^  \    |  \  /  |      ___|  |  |  |___         |  |       /   /
+  |   _  <    /  /_\  \   |  |      /  /_\  \   |  |\/|  |     |___  <   |_____  \     /   /       /   /
+  |  |_)  |  /  _____  \  |  `----./  _____  \  |  |  |  |      ___|  |   _____| |   /   /___     /   /
+  |______/  /__/     \__\ |_______/__/     \__\ |__|  |__|     |______/  |_______/  |________|   /___/
   
 
 
@@ -39,27 +39,31 @@ import edu.wpi.first.wpilibj.shuffleboard.BuiltInWidgets;
 import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardLayout;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.CoralConstants;
-import frc.robot.Constants.ShuffleboardConstants;
+import frc.robot.Constants.ShuffleboardConstants; 
 
+/** se va a quedar con ese nombre para descomplicarme la existencia */
 public class CoralSubsystem extends SubsystemBase {
 
   private SparkMax m_wristMotor;
-  private SparkMax m_intakeMotor;
+  private SparkMax m_intakePrimaryMotor;
+  private SparkMax m_intakeSecondaryMotor; 
 
   private RelativeEncoder m_wristEncoder;
   private RelativeEncoder m_intakeEncoder;
 
   public static final SparkMaxConfig wristMotorConfig = new SparkMaxConfig();
-  public static final SparkMaxConfig intakeMotorConfig = new SparkMaxConfig();
+  public static final SparkMaxConfig intakePrimaryMotorConfig = new SparkMaxConfig();
+  public static final SparkMaxConfig intakeSecondaryMotorConfig = new SparkMaxConfig();
 
-  public boolean isEjectingCoral = false;
-  public boolean isIntakingCoral = false;
+  public boolean isEjectingCaja = false;
+  public boolean isIntakingCaja = false;
 
   /** Creates a new CoralSubsystem. */
   public CoralSubsystem() {
 
     m_wristMotor = new SparkMax(CoralConstants.kWristMotorId, MotorType.kBrushless);
-    m_intakeMotor = new SparkMax(CoralConstants.kIntakeMotorId, MotorType.kBrushless);
+    m_intakePrimaryMotor = new SparkMax(CoralConstants.kIntakePrimaryMotorId, MotorType.kBrushless);
+    m_intakeSecondaryMotor = new SparkMax(CoralConstants.kIntakeSecondaryMotorId, MotorType.kBrushless);
 
     wristMotorConfig
     
@@ -67,18 +71,25 @@ public class CoralSubsystem extends SubsystemBase {
       .smartCurrentLimit(CoralConstants.kWristCurrentLimit);
     wristMotorConfig.closedLoop
       .pidf(CoralConstants.kWristPIDkP, CoralConstants.kWristPIDkI, CoralConstants.kWristPIDkD, 0);
-    intakeMotorConfig
+    intakePrimaryMotorConfig
       .idleMode(CoralConstants.kIntakeIdleMode)
       .smartCurrentLimit(CoralConstants.kIntakeCurrentLimit);
+    intakeSecondaryMotorConfig
+      .follow(CoralConstants.kIntakePrimaryMotorId, true)
+      .idleMode(CoralConstants.kIntakeIdleMode)
+      .smartCurrentLimit(CoralConstants.kSecondaryIntakeCurrentLimit)
+      
 
       m_wristMotor.configure(wristMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-      m_intakeMotor.configure(intakeMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+      m_intakePrimaryMotor.configure(intakePrimaryMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+      m_intakeSecondaryMotor.configure(intakeSecondaryMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
       m_wristEncoder = m_wristMotor.getEncoder();
       m_wristEncoder.setPosition(0);
 
-      m_intakeEncoder = m_intakeMotor.getEncoder();
+      m_intakeEncoder = m_intakePrimaryMotor.getEncoder();
       m_intakeEncoder.setPosition(0);
+
   }
 
   public void setWristAngle(double position) {
@@ -111,22 +122,22 @@ public class CoralSubsystem extends SubsystemBase {
   
 
   private ShuffleboardLayout valuesLayout = ShuffleboardConstants.kCoralTab
-  .getLayout("Coral Booleans", BuiltInLayouts.kList)
+  .getLayout("ChupaCajas Booleans", BuiltInLayouts.kList)
   .withSize(2, 3)
   .withPosition(6, 0);
 
   {
-    valuesLayout.addBoolean("Ejecting Coral", () -> isEjectingCoral);
-    valuesLayout.addBoolean("Intaking Coral", () -> isIntakingCoral);
+    valuesLayout.addBoolean("Ejecting Caja", () -> isEjectingCoral);
+    valuesLayout.addBoolean("Intaking Caja", () -> isIntakingCoral);
   }
  
 
-  private GenericEntry wristVoltage = ShuffleboardConstants.kCoralTab.add("Wrist Voltage", 0.0)
+  private GenericEntry wristCurrent = ShuffleboardConstants.kCoralTab.add("Wrist Current", 0.0)
   .withWidget(BuiltInWidgets.kVoltageView)
   .withSize(2, 1)
   .withPosition(4, 0)
   .getEntry();
-  private GenericEntry coralVoltage = ShuffleboardConstants.kCoralTab.add("Intake Voltage", 0.0)
+  private GenericEntry coralCurrent = ShuffleboardConstants.kCoralTab.add("Intake Current", 0.0)
   .withWidget(BuiltInWidgets.kVoltageView)
   .withSize(2, 1)
   .withPosition(4, 1)
@@ -135,19 +146,19 @@ public class CoralSubsystem extends SubsystemBase {
   public void intakeCoral() {
     isIntakingCoral = true;
     isEjectingCoral = false;
-    m_intakeMotor.set(-1);
+    m_intakePrimaryMotor.set(-1);
   }
 
   public void ejectCoral() {
     isEjectingCoral = true;
     isIntakingCoral = false;
-    m_intakeMotor.set(1);
+    m_intakePrimaryMotor.set(1);
   }
 
   public void stopCoral() {
     isEjectingCoral = false;
     isIntakingCoral = false;
-    m_intakeMotor.set(0);
+    m_intakePrimaryMotor.set(0);
   }
 
   public double getEncoderPosition() {
@@ -163,7 +174,8 @@ public class CoralSubsystem extends SubsystemBase {
     // This method will be called once per scheduler run
     wristPosition.setDouble(getEncoderPosition());
     wristVelocity.setDouble(getEncoderVelocity());
-    wristVoltage.setDouble(m_wristMotor.getOutputCurrent());
-    coralVoltage.setDouble(m_intakeMotor.getOutputCurrent());
+    wristCurrent.setDouble(m_wristMotor.getOutputCurrent());
+    coralCurrent.setDouble(m_intakePrimaryMotor.getOutputCurrent());
+    coralCurrent.setDouble(m_intakeSecondaryMotor.getOutputCurrent());
   }
 }
