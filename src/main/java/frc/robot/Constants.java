@@ -236,7 +236,8 @@ public final class Constants {
 
   public static final class CoralConstants {
     public static final int kWristMotorId = 41;
-    public static final int kIntakeMotorId = 42;
+    public static final int kIntakePrimaryMotorId = 42;
+    public static final int kIntakeSecondaryMotorId = 1;
 
     public static final int kWristCurrentLimit = 40;
     public static final int kIntakeCurrentLimit = 15;

@@ -54,10 +54,6 @@ import frc.robot.Constants.SpecialConstants;
 import frc.robot.commands.AutoEjectCommand;
 import frc.robot.commands.AutoIntakeCommand;
 import frc.robot.commands.MoveToSource;
-/** 
-import frc.robot.subsystems.AlgaeSubsystem;
-import frc.robot.subsystems.ClimberSubsystem;
-*/
 import frc.robot.subsystems.CoralSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.subsystems.Swerve.DriveSubsystem;
@@ -65,6 +61,10 @@ import frc.robot.util.CameraSystem;
 import frc.robot.util.GameTimer;
 import frc.robot.util.TejuinoBoard;
 import frc.robot.util.VL53L0X;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj2.command.Command;
+
+
 
 /**
  * Clase que maneja todas las funciones del robot
@@ -94,22 +94,15 @@ public class RobotContainer {
   /**
    * 
    * Subsistemas del Robot
-   * @param m_robotDrive Subsistema del Swerve y sus controladores
-   * @param m_elevatorSubsystem Subsistema del elevador
+   * @param m_robotDrive 
+   * @param m_elevatorSubsystem 
    * @param m_coralSubsystem Subsistema del manipulador del Coral
-   * @param m_climberSubsystem Subsistema del climber 
    * @param m_cameraSystem Subsistema del sistema de camara del robot
-   * @param m_algaeSubsystem Subsistema del manipulador del Algae
-   * 
    */
 
   private DriveSubsystem m_robotDrive = new DriveSubsystem();
   private ElevatorSubsystem m_elevatorSubsystem = new ElevatorSubsystem();
   private CoralSubsystem m_coralSubsystem = new CoralSubsystem();
-  /** 
-  private ClimberSubsystem m_climberSubsystem = new ClimberSubsystem();
-  private AlgaeSubsystem m_algaeSubsystem = new AlgaeSubsystem();
-  */
   private CameraSystem m_cameraSystem = new CameraSystem();
 
   /**

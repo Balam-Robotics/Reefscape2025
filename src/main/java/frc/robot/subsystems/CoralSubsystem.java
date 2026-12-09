@@ -77,7 +77,7 @@ public class CoralSubsystem extends SubsystemBase {
     intakeSecondaryMotorConfig
       .follow(CoralConstants.kIntakePrimaryMotorId, true)
       .idleMode(CoralConstants.kIntakeIdleMode)
-      .smartCurrentLimit(CoralConstants.kSecondaryIntakeCurrentLimit)
+      .smartCurrentLimit(CoralConstants.kIntakeCurrentLimit); 
       
 
       m_wristMotor.configure(wristMotorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
@@ -127,8 +127,8 @@ public class CoralSubsystem extends SubsystemBase {
   .withPosition(6, 0);
 
   {
-    valuesLayout.addBoolean("Ejecting Caja", () -> isEjectingCoral);
-    valuesLayout.addBoolean("Intaking Caja", () -> isIntakingCoral);
+    valuesLayout.addBoolean("Ejecting Caja", () -> isEjectingCaja);
+    valuesLayout.addBoolean("Intaking Caja", () -> isIntakingCaja);
   }
  
 
@@ -144,20 +144,20 @@ public class CoralSubsystem extends SubsystemBase {
   .getEntry();
 
   public void intakeCoral() {
-    isIntakingCoral = true;
-    isEjectingCoral = false;
+    isIntakingCaja = true;
+    isEjectingCaja = false;
     m_intakePrimaryMotor.set(-1);
   }
 
   public void ejectCoral() {
-    isEjectingCoral = true;
-    isIntakingCoral = false;
+    isEjectingCaja = true;
+    isIntakingCaja = false;
     m_intakePrimaryMotor.set(1);
   }
 
   public void stopCoral() {
-    isEjectingCoral = false;
-    isIntakingCoral = false;
+    isEjectingCaja = false;
+    isIntakingCaja = false;
     m_intakePrimaryMotor.set(0);
   }
 
