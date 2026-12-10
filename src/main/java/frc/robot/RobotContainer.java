@@ -8,7 +8,7 @@
 
  888888ba   .d888888  dP         .d888888  8888ba.88ba     d8888b. 888888P d8888b. d88888P 
  88    `8b d8'    88  88        d8'    88  88  `8b  `8b        `88 88'         `88     d8' 
-a88aaaa8P' 88aaaaa88a 88        88aaaaa88a 88   88   88     aaad8' 88baaa. .aaadP'    d8'  
+ 88aaaa8P' 88aaaaa88a 88        88aaaaa88a 88   88   88     aaad8' 88baaa. .aaadP'    d8'  
  88   `8b. 88     88  88        88     88  88   88   88        `88     `88 88'       d8'   
  88    .88 88     88  88        88     88  88   88   88        .88      88 88.      d8'    
  88888888P 88     88  88888888P 88     88  dP   dP   dP    d88888P d88888P Y88888P d8'     
@@ -54,6 +54,7 @@ import frc.robot.Constants.SpecialConstants;
 import frc.robot.commands.AutoEjectCommand;
 import frc.robot.commands.AutoIntakeCommand;
 import frc.robot.commands.MoveToSource;
+import frc.robot.subsystems.BumpSubsystem;
 import frc.robot.subsystems.CoralSubsystem;
 import frc.robot.subsystems.ElevatorSubsystem;
 import frc.robot.subsystems.Swerve.DriveSubsystem;
@@ -82,8 +83,8 @@ public class RobotContainer {
   /**
    * 
    * Controladores para manejar el robot
-   * @param m_driverController Control que manjera el Swerve y Climber
-   * @param m_operatorController Control que manjera los subsistemas como Elevador y Garra
+   * @param m_driverController Control que manjera el Swerve y Climber 
+   * @param m_operatorController Control que manjera el Elevador y Garra
    * 
    */
 
@@ -96,13 +97,15 @@ public class RobotContainer {
    * Subsistemas del Robot
    * @param m_robotDrive 
    * @param m_elevatorSubsystem 
-   * @param m_coralSubsystem Subsistema del manipulador del Coral
+   * @param m_coralSubsystem 
+   * @param m_BumpSubsystem 
    * @param m_cameraSystem Subsistema del sistema de camara del robot
    */
 
   private DriveSubsystem m_robotDrive = new DriveSubsystem();
   private ElevatorSubsystem m_elevatorSubsystem = new ElevatorSubsystem();
   private CoralSubsystem m_coralSubsystem = new CoralSubsystem();
+  private BumpSubsystem m_bumpSubsystem = new BumpSubsystem(); 
   private CameraSystem m_cameraSystem = new CameraSystem();
 
   /**
@@ -171,9 +174,6 @@ public class RobotContainer {
    * 
    * Comandos para el Elevador
    * 
-   * @param Command -> Comandos individuales que realizan una sola accion
-   * @param ParallelCommandGroup -> Multiples comandos al mismo tiempo para realizar mas de una accion al mismo tiempo, eg: Subir el Elevador y el Manipulador en posicion de Intake
-   * 
    */ 
 
   Command liftToSourceCommand = Commands.runOnce(() -> m_elevatorSubsystem.setElevatorPosition(SpecialConstants.SOURCE_HEIGHT), m_elevatorSubsystem).withName("Lift to Source Command");
@@ -209,28 +209,18 @@ public class RobotContainer {
   Command stopManualLiftCommand = new RunCommand(() -> m_elevatorSubsystem.stopElevator(), m_elevatorSubsystem).withName("Stop Manual Lift Command");
   Command testManual = new StartEndCommand(() -> m_elevatorSubsystem.setElevatorPosition(MathUtil.applyDeadband(m_operatorController.getRightY(), OIConstants.kDriveDeadband) * 0.5), () -> m_elevatorSubsystem.stopElevator(), m_elevatorSubsystem).withName("test manuel");
 
-  /** 
+
   // Climber Commands
 
-  Command climbUpCommand = new StartEndCommand(() -> m_climberSubsystem.setClimberSpeed(0.3), () -> m_climberSubsystem.stopClimber(), m_climberSubsystem);
-  Command climbDownCommand = new StartEndCommand(() -> m_climberSubsystem.setClimberSpeed(-0.3), () -> m_climberSubsystem.stopClimber(), m_climberSubsystem);
-  Command climbHoldCommand = new StartEndCommand(() -> m_climberSubsystem.setClimberSpeed(0.1), () -> m_climberSubsystem.stopClimber(), m_climberSubsystem);
+  Command climbUpCommand = new StartEndCommand(() -> m_bumpSubsystem.setClimberSpeed(0.3), () -> m_bumpSubsystem.stopClimber(), m_bumpSubsystem);
+  Command climbDownCommand = new StartEndCommand(() -> m_bumpSubsystem.setClimberSpeed(-0.3), () -> m_bumpSubsystem.stopClimber(), m_bumpSubsystem);
+  Command climbHoldCommand = new StartEndCommand(() -> m_bumpSubsystem.setClimberSpeed(0.1), () -> m_bumpSubsystem.stopClimber(), m_bumpSubsystem);
 
-*/
   // Coral Intake Commands
 
   Command intakeCoralCommand = new StartEndCommand(() -> m_coralSubsystem.intakeCoral(), () -> m_coralSubsystem.stopCoral(), m_coralSubsystem).withName("Intake Coral Command");
   Command ejectCoralCommand = new StartEndCommand(() -> m_coralSubsystem.ejectCoral(), () -> m_coralSubsystem.stopCoral(), m_coralSubsystem).withName("Eject Coral Command");  
 
-  /**
-  // Algae Intake Commands
-  
-  Command intakeAlgaeCommand = new StartEndCommand(() -> m_algaeSubsystem.intakeAlgae(), () -> m_algaeSubsystem.stopIntake(), m_algaeSubsystem).withName("Intake Algae Command");
-  Command ejectAlgaeCommand = new StartEndCommand(() -> m_algaeSubsystem.ejectAlgae(), () -> m_algaeSubsystem.stopIntake(), m_algaeSubsystem).withName("Eject Algae Command");
-  Command algaeWristCommand = Commands.runOnce(() -> m_algaeSubsystem.setWristAngle(-4), m_algaeSubsystem).withName("Algae Wrist Command");
-  Command algaeResetWristCommand = Commands.runOnce(() -> m_algaeSubsystem.setWristAngle(0), m_algaeSubsystem).withName("Algae Wrist Reset Command");
- 
-  */
   // Auto-Align Commands
 
   Command leftAutoAlightCommand = new RunCommand(() -> m_robotDrive.setChassisSpeed(m_robotDrive.alignWithPID(Constants.Direction.LEFT)), m_robotDrive).withName("Left Coral Auto Align");
@@ -277,20 +267,12 @@ public class RobotContainer {
     m_driverController.x().onTrue(Commands.runOnce(() -> m_robotDrive.zeroHeading())); // Reset Gyro with X @DRIVER
     m_driverController.b().onTrue(m_robotDrive.changeDriveModeCmd()); // Change Drive Mode with B @DRIVER
 
-    m_driverController.povLeft().whileTrue(leftAutoAlightCommand); // Align with Left Coral with the Cross Left @DRIVER
-    m_driverController.povRight().whileTrue(rightAutoAlightCommand); // Align with Right Coral with the Cross Right @DRIVER
-
     m_driverController.povUp().whileTrue(moveForwardCommand); // Move the robot forward with the Cross Up @DRIVER
 
     // --- Operator Controller Bindings --- //
 
     m_operatorController.leftBumper().whileTrue(intakeCoralCommand); // Eject coral with Left Bumper @OPERATOR
     m_operatorController.leftTrigger().whileTrue(ejectCoralCommand); // Intake coral with Left Trigger @OPERATOR
-
-    /** 
-    m_operatorController.rightBumper().whileTrue(intakeAlgaeCommand); // Eject Algae with Right Bumper @OPERATOR
-    m_operatorController.rightTrigger().whileTrue(ejectAlgaeCommand); // Intake Algae with Right Trigger @OPERATOR
-   */
 
     m_operatorController.y().onTrue(l3CommandGroup); // Mover elevador y manipulador  en posicion del Nivel 3 del Arecife @OPERATOR
     m_operatorController.b().onTrue(l2CommandGroup); // Mover elevador y manipulador  en posicion del Nivel 2 del Arecife @OPERATOR
@@ -305,11 +287,7 @@ public class RobotContainer {
     m_operatorController.back().whileTrue(manualLiftCommand); // Iniciar modo manual del elevador @OPERATOR
     m_operatorController.back().whileFalse(stopManualLiftCommand.withTimeout(1)); // Desactivar modo manual del elevador @OPERATOR
 
-    /** 
-    m_operatorController.start().onTrue(algaeWristCommand); // Poner el manipulador de Algae en posicion de operacion @OPERATOR
-    m_operatorController.povRight().onTrue(algaeResetWristCommand); // Poner el manipulador de Algae en posicion default @OPERATOR
-    */
-
+   
     /**
      * 
      * Modo kDebug para pruebas de PID durante construction o pits
@@ -378,9 +356,7 @@ public class RobotContainer {
     robotSubsystems.add(m_robotDrive);
     robotSubsystems.add(m_coralSubsystem);
     robotSubsystems.add(m_elevatorSubsystem);
-    /** 
-    robotSubsystems.add(m_climberSubsystem);
-    */
+    robotSubsystems.add(m_bumpSubsystem);
 
     // --- Debug Tab --- //
 
@@ -411,14 +387,7 @@ public class RobotContainer {
     .withWidget(BuiltInWidgets.kCommand)
     .withSize(2, 1)
     .withPosition(2, 2);
-    /** 
-    ShuffleboardConstants.kAlgaeTab.add("DEBUG Algae Command", DEBUG_AlgaeCommand)
     
-
-    .withWidget(BuiltInWidgets.kCommand)
-    .withSize(2, 1)
-    .withPosition(2, 2);
-    */
     
     ShuffleboardConstants.kAutonomousTab.add("DEBUG Mode", OIConstants.kDebug)
     .withSize(1, 1)

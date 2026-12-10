@@ -8,7 +8,7 @@
 
 
 
-   .______        ___       __          ___      .___  ___.      ______    _______    _______    _________
+  .______        ___       __          ___      .___  ___.      ______    _______    _______    _________
   |   _  \      /   \     |  |        /   \     |   \/   |     |___   \  |   ____|  |____   \  |_____    |
   |  |_)  |    /  ^  \    |  |       /  ^  \    |  \  /  |      ___|  |  |  |___         |  |       /   /
   |   _  <    /  /_\  \   |  |      /  /_\  \   |  |\/|  |     |___  <   |_____  \     /   /       /   /
@@ -60,7 +60,7 @@ public class ElevatorSubsystem extends SubsystemBase {
     primaryMotorConfig.closedLoop
       .pidf(0.02, 0, 0 , 0);
     secondaryMotorConfig
-      .follow(ElevatorConstants.kPrimaryElevatorMotorId, true) // Sepa si esto va a funcionar
+      .follow(ElevatorConstants.kPrimaryElevatorMotorId, true) // Si a Jerry le funciono a mi también 
       .idleMode(ElevatorConstants.kPrimaryIdleMode)
       .smartCurrentLimit(ElevatorConstants.kSecondaryCurrentLimit)
       .inverted(true);

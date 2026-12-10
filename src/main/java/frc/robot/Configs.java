@@ -67,31 +67,5 @@ public final class Configs {
 
   }
 
-  public static final class AlgaeConfig {
-    public static final SparkMaxConfig primaryIntakeMotorConfig = new SparkMaxConfig();
-    public static final SparkMaxConfig secondaryIntakeMotorConfig = new SparkMaxConfig();
 
-    public static final SparkMaxConfig primaryAlgaeWristMotorConfig = new SparkMaxConfig();
-    public static final SparkMaxConfig secondaryAlgaeWristMotorCongif = new SparkMaxConfig();
-    static {
-      primaryIntakeMotorConfig
-          .idleMode(Constants.AlgaeConstants.kIntakeIdleMode)
-          .smartCurrentLimit(Constants.AlgaeConstants.kIntakeMotorCurrentLimit);
-      secondaryIntakeMotorConfig
-          .follow(Constants.AlgaeConstants.kPrimaryIntakeMotorId, true)
-          .idleMode(Constants.AlgaeConstants.kIntakeIdleMode)
-          .smartCurrentLimit(Constants.AlgaeConstants.kIntakeMotorCurrentLimit);
-
-      primaryAlgaeWristMotorConfig
-          .idleMode(Constants.AlgaeConstants.kWristIdleMode)
-          .smartCurrentLimit(Constants.AlgaeConstants.kWristMotorCurrentLimit);
-      secondaryAlgaeWristMotorCongif
-          .follow(Constants.AlgaeConstants.kPrimaryWristMotorId, true)
-          .idleMode(Constants.AlgaeConstants.kWristIdleMode)
-          .smartCurrentLimit(Constants.AlgaeConstants.kWristMotorCurrentLimit);
-          primaryAlgaeWristMotorConfig.closedLoop
-          .pidf(Constants.AlgaeConstants.kWristPIDkP, Constants.AlgaeConstants.kWristPIDkI,
-              Constants.AlgaeConstants.kWristPIDkD, 0);
     }
-  }
-}

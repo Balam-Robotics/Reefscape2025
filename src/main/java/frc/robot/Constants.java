@@ -17,7 +17,6 @@ import edu.wpi.first.wpilibj.shuffleboard.ShuffleboardTab;
  * Configuracion del robot
  * 
  * @author BALAM 3527
- * @version 1.7, 09/09/2025
  * 
  */
 
@@ -55,7 +54,7 @@ public final class Constants {
     public static final int frontLeftTurningId = 31;
     public static final int frontRightDriveId = 22;
     public static final int frontRightTurningId = 21;
-
+    
     public static final int backLeftDriveId = 2;
     public static final int backLeftTurningId = 1;
     public static final int backRightDriveId = 12;
@@ -144,7 +143,7 @@ public final class Constants {
     public static final SubsystemStatus kSwerve = SubsystemStatus.ONLINE;
     public static final SubsystemStatus kElevator = SubsystemStatus.ONLINE;
     public static final SubsystemStatus kCoralIntake = SubsystemStatus.ONLINE;
-    public static final SubsystemStatus kClimber = SubsystemStatus.MAINTENACNCE;
+    public static final SubsystemStatus kBump = SubsystemStatus.ONLINE;
   }
 
   /**
@@ -185,7 +184,7 @@ public final class Constants {
 
   public static final class CameraConstants {
     public static final String kLimelightName = "limelight-balam";
-    public static final int[] kValidAprilTagIds = { 4 };
+
   }
 
   /**
@@ -200,8 +199,7 @@ public final class Constants {
     public static final ShuffleboardTab kAutonomousTab = Shuffleboard.getTab("Autonomous");
     public static final ShuffleboardTab kCoralTab = Shuffleboard.getTab("Coral");
     public static final ShuffleboardTab kElevatorTab = Shuffleboard.getTab("Elevator");
-    public static final ShuffleboardTab kAlgaeTab = Shuffleboard.getTab("Algae");
-    public static final ShuffleboardTab kClimberTab = Shuffleboard.getTab("Climber");
+    public static final ShuffleboardTab kClimberTab = Shuffleboard.getTab("Bump");
     public static final ShuffleboardTab kDebugTab = Shuffleboard.getTab("Debug");
     public static final ShuffleboardTab kTestTab = Shuffleboard.getTab("Align PID Tuning");
   }
@@ -253,34 +251,6 @@ public final class Constants {
     public static final double kWristPIDkD = 0;
   }
 
-  /*
-   * Clase que maneja todas las constantes del sistema de algae
-   * Configuracion del sistema de algae
-   * 
-   * @author BALAM 3527
-   */
-
-  public static final class AlgaeConstants {
-    public static final int kPrimaryIntakeMotorId = 5;
-    public static final int kSecondaryIntakeMotorId = 6;
-
-    public static final int kPrimaryWristMotorId = 7;
-    public static final int kSecondaryWristMotorId = 8; 
-
-    public static final int kIntakeMotorCurrentLimit = 15;
-    public static final int kWristMotorCurrentLimit = 20;
-
-    public static final IdleMode kIntakeIdleMode = IdleMode.kBrake;
-    public static final IdleMode kWristIdleMode = IdleMode.kBrake;
-
-    public static final double kWristMaxPosition = 0.0;
-    public static final double kWristMinPosition = 0.0;
-
-    public static final double kWristPIDkP = 0.05;
-    public static final double kWristPIDkI = 0.0;
-    public static final double kWristPIDkD = 0.0;
-  }
-
   /**
    * Clase que maneja todas las constantes del sistema de escalada
    * Configuracion del sistema de escalada
@@ -289,14 +259,12 @@ public final class Constants {
    */
 
   public static final class ClimberConstants {
-    public static final int kPrimaryMotorId = 3;
-    public static final int kSecondaryMotorId = 4;
+    public static final int kBumpMotorId = 3;
 
     public static final int kPrimaryCurrentLimit = 40;
-    public static final int kSecondaryCurrentLimit = 40;
+
 
     public static final IdleMode kPrimaryIdleMode = IdleMode.kBrake;
-    public static final IdleMode kSecondaryIdleMode = IdleMode.kBrake;
 
     public static final double kMaxEncoderPosition = 0;
     public static final double kMinEncoderPosition = 0;

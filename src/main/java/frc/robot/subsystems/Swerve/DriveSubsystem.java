@@ -8,12 +8,12 @@
 
 
 
-  .______        ___       __          ___      .___  ___. 
-  |   _  \      /   \     |  |        /   \     |   \/   | 
-  |  |_)  |    /  ^  \    |  |       /  ^  \    |  \  /  | 
-  |   _  <    /  /_\  \   |  |      /  /_\  \   |  |\/|  | 
-  |  |_)  |  /  _____  \  |  `----./  _____  \  |  |  |  | 
-  |______/  /__/     \__\ |_______/__/     \__\ |__|  |__| 
+  .______        ___       __          ___      .___  ___.      ______    _______    _______    _________
+  |   _  \      /   \     |  |        /   \     |   \/   |     |___   \  |   ____|  |____   \  |_____    |
+  |  |_)  |    /  ^  \    |  |       /  ^  \    |  \  /  |      ___|  |  |  |___         |  |       /   /
+  |   _  <    /  /_\  \   |  |      /  /_\  \   |  |\/|  |     |___  <   |_____  \     /   /       /   /
+  |  |_)  |  /  _____  \  |  `----./  _____  \  |  |  |  |      ___|  |   _____| |   /   /___     /   /
+  |______/  /__/     \__\ |_______/__/     \__\ |__|  |__|     |______/  |_______/  |________|   /___/
   
 
 
@@ -67,11 +67,7 @@ import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.networktables.StructPublisher;
 
 /**
- * The DriveSubsystem class is responsible for controlling the swerve drive
- * system of the robot.
- * It manages the individual swerve modules, handles odometry, and provides
- * methods for driving the robot.
- * It also integrates with the NavX gyroscope for orientation and supports
+ * It integrates with the NavX gyroscope for orientation and supports
  * field-oriented driving.
  * The class includes functionality for auto-alignment using a Limelight camera
  * and publishes relevant data to NetworkTables for monitoring.
